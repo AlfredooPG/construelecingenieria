@@ -93,6 +93,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .btn-outline:hover { border-color: var(--blue-ink); color: var(--blue-ink); }
 .btn-outline-light { border-color: rgba(249,249,251,.45); color: var(--on-dark); }
 .btn-outline-light:hover { border-color: var(--blue); background: rgba(82,180,231,.12); color: var(--on-dark); }
+.btn-label { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; }
 .btn.is-loading { position: relative; }
 .btn.is-loading .btn-label { visibility: hidden; }
 .btn.is-loading::after { content: ""; position: absolute; width: 1.3rem; height: 1.3rem; border: 3px solid rgba(33,34,37,.25); border-top-color: var(--ink); border-radius: 50%; animation: spin .7s linear infinite; }
