@@ -24,3 +24,4 @@ dist/
 
 # Fotos revisadas y excluidas de la publicación (personas, capturas)
 _no-publicar/
+Claude outputs/
