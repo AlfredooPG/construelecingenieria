@@ -37,7 +37,7 @@ export const homePage = {
 <section class="hero">
   <div class="container hero-inner">
     <div>
-      <p class="eyebrow">Arquitectura · Construcción · Electricidad</p>
+      <p class="eyebrow">Proyectos · Construcción · Electricidad </p>
       <h1>Diseñamos, construimos y <em>certificamos</em> tu proyecto</h1>
       <p class="hero-lead">Ofrecemos soluciones integrales en diseño, construcción, remodelación y gestión de proyectos, garantizando el cumplimiento normativo, la calidad técnica y la excelencia en las terminaciones para proyectos residenciales, comerciales e institucionales.</p>
       <div class="btn-row">
@@ -68,7 +68,7 @@ export const homePage = {
 
 <section class="section section-alt">
   <div class="container">
-    <div class="section-head center">
+    <div class="section-head">
       <p class="eyebrow">Cómo trabajamos</p>
       <h2>Un proceso claro de principio a fin</h2>
     </div>
@@ -142,7 +142,7 @@ ${pageHero(c, {
     { label: s.title.replace(' (Certificadas)', '') },
   ],
   actions: `<a class="btn btn-primary" href="${c.u('presupuesto.html')}?servicio=${s.slug}">${c.i('file-text')}Cotizar este servicio</a>
-  <a class="btn btn-whatsapp" href="${c.wa(`Hola, quisiera cotizar el servicio de ${s.title}.`)}" target="_blank" rel="noopener noreferrer">${c.i('message-circle')}Consultar por WhatsApp</a>`,
+  <a class="btn btn-whatsapp" href="${c.wa(`Hola, quisiera cotizar el servicio de ${s.title}.`)}" target="_blank" rel="noopener noreferrer">${c.i('whatsapp')}Consultar por WhatsApp</a>`,
 })}
 <section class="section">
   <div class="container">

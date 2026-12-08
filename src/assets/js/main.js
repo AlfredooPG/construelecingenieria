@@ -90,14 +90,21 @@
   const form = $('#quote-form');
   if (form) {
     const rules = {
-      nombre: (v) => v.trim().length >= 3 || 'Ingresa tu nombre completo.',
-      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Ingresa un correo válido, por ejemplo nombre@dominio.cl.',
+      nombre: (v) => (v.trim().length >= 3 && /^[\p{L}][\p{L}\s'.-]*$/u.test(v.trim())) || 'Ingresa tu nombre completo, solo con letras (máx. 50).',
+      email: (v) => (v.trim().length <= 50 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) || 'Ingresa un correo válido con @ y punto, por ejemplo nombre@dominio.cl (máx. 50).',
       telefono: (v) => /^(56)?[2-9]\d{8}$/.test(v.replace(/\D/g, '')) || 'Ingresa un teléfono chileno válido, por ejemplo +56 9 1234 5678.',
-      comuna: (v) => v.trim().length >= 2 || 'Indica tu comuna o ciudad.',
+      comuna: (v) => (v.trim().length >= 2 && v.trim().length <= 150 && /^[\p{L}][\p{L}\s'.,-]*$/u.test(v.trim())) || 'Indica tu comuna o ciudad, solo con letras (máx. 150).',
       servicio: (v) => v !== '' || 'Selecciona un servicio.',
-      mensaje: (v) => v.trim().length >= 20 || 'Describe tu proyecto con al menos 20 caracteres.',
+      mensaje: (v) => (v.trim().length >= 20 && v.length <= 1000) || 'Describe tu proyecto con entre 20 y 1000 caracteres.',
       acepto: (_v, el) => el.checked || 'Debes aceptar la política de privacidad y los términos.',
     };
+    // Filtros de entrada: sin números en nombre y comuna; teléfono solo con dígitos, +, espacios y guiones.
+    const strip = (el, re) => el.addEventListener('input', () => { const v = el.value.replace(re, '').replace(/\s{2,}/g, ' ').replace(/^\s+/, ''); if (v !== el.value) el.value = v; });
+    strip(form.nombre, /[^\p{L}\s'.-]/gu);
+    strip(form.comuna, /[^\p{L}\s'.,-]/gu);
+    strip(form.telefono, /[^\d+\s()-]/g);
+    const counter = $('#count-mensaje');
+    form.mensaje.addEventListener('input', () => { counter.textContent = `${form.mensaje.value.length} / 1000`; });
     const touched = new Set();
     const validate = (el) => {
       const rule = rules[el.name];
@@ -123,18 +130,23 @@
     const result = $('#form-result');
     const btn = $('#submit-btn');
     const serviceLabel = () => form.servicio.options[form.servicio.selectedIndex].text;
-    const summary = () => {
-      const opt = (label, v) => (v ? [`${label}: ${v}`] : []);
+    // wa = true → negritas de WhatsApp (*texto*); false → texto plano para el correo.
+    const summary = (wa) => {
+      const b = (t) => (wa ? `*${t}*` : t);
+      const opt = (label, v) => (v ? [`${b(label + ':')} ${v}`] : []);
+      const clean = form.mensaje.value.trim().replace(/\n{3,}/g, '\n\n');
       return [
-        'Hola, quisiera solicitar un presupuesto.', '',
-        `Nombre: ${form.nombre.value.trim()}`,
-        `Correo: ${form.email.value.trim()}`,
-        `Teléfono: ${form.telefono.value.trim()}`,
-        `Comuna/ciudad: ${form.comuna.value.trim()}`,
-        `Servicio: ${serviceLabel()}`,
-        ...opt('Inmueble', form.inmueble.value),
-        ...opt('Plazo', form.plazo.value),
-        '', 'Proyecto:', form.mensaje.value.trim(),
+        b('Solicitud de presupuesto'), '',
+        'Hola, quisiera solicitar un presupuesto con los siguientes datos:', '',
+        `${b('Nombre:')} ${form.nombre.value.trim()}`,
+        `${b('Correo:')} ${form.email.value.trim()}`,
+        `${b('Teléfono:')} ${form.telefono.value.trim()}`,
+        `${b('Comuna o ciudad:')} ${form.comuna.value.trim()}`,
+        '',
+        `${b('Servicio:')} ${serviceLabel()}`,
+        ...opt('Tipo de inmueble', form.inmueble.value),
+        ...opt('Plazo de inicio', form.plazo.value),
+        '', b('Descripción del proyecto:'), clean,
       ].join('\n');
     };
 
@@ -148,9 +160,8 @@
       result.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
     const fallbackActions = () => {
-      const msg = summary();
-      const wa = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`;
-      const mail = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Solicitud de presupuesto')}&body=${encodeURIComponent(msg)}`;
+      const wa = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(summary(true))}`;
+      const mail = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Solicitud de presupuesto')}&body=${encodeURIComponent(summary(false))}`;
       return `<a class="btn btn-whatsapp" href="${wa}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
         <a class="btn btn-outline" href="${mail}">Enviar por correo</a>
         <button type="button" class="btn btn-outline" id="edit-request">Editar solicitud</button>`;

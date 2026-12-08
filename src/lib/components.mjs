@@ -92,7 +92,7 @@ export function footer(c) {
     </ul>
   </div>
 </footer>
-<a class="wa-float" href="${c.wa(WA_GENERIC)}" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">${c.i('message-circle')}</a>`;
+<a class="wa-float" href="${c.wa(WA_GENERIC)}" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">${c.i('whatsapp')}</a>`;
 }
 
 const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -165,7 +165,7 @@ export function ctaBand(c, { title = '¿Tienes un proyecto en mente?', text, wa 
     </div>
     <div class="btn-row">
       <a class="btn btn-primary" href="${c.u('presupuesto.html')}">${c.i('file-text')}Solicitar presupuesto</a>
-      <a class="btn btn-whatsapp" href="${c.wa(wa)}" target="_blank" rel="noopener noreferrer">${c.i('message-circle')}WhatsApp</a>
+      <a class="btn btn-whatsapp" href="${c.wa(wa)}" target="_blank" rel="noopener noreferrer">${c.i('whatsapp')}WhatsApp</a>
     </div>
   </div>
 </section>`;
